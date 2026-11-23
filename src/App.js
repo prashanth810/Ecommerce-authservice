@@ -15,8 +15,12 @@ const PORT = Envs.PORT;
 
 const corsOptions = {
     origin: (origin, callback) => {
-        // Allow all origins (reflection) while supporting credentials
-        callback(null, true);
+        const allowedOrigins = [
+            "https://livefarmering.vercel.app",
+            "http://localhost:5173",
+            "http://localhost:3000",
+        ];
+        callback(null, !origin || allowedOrigins.includes(origin));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
