@@ -467,7 +467,7 @@ const updatepassword = async (req, res) => {
         const isMatch = await bcrypt.compare(currentPassword, user.password);
 
         if (!isMatch) {
-            return res.status(400).json({ success: false, message: "Current password is incorrect !!!" });
+            return res.status(400).json({ success: false, message: "Use details in valid !!!" });
         }
 
         const salt = await bcrypt.genSalt(10);
