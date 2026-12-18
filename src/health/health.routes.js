@@ -11,6 +11,19 @@ const withTimeout = (promise, ms) => {
     return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
 };
 
+/**
+ * @swagger
+ * /health:
+ *   get:
+ *     summary: Check Authservice and database health
+ *     tags:
+ *       - Service Status
+ *     responses:
+ *       200:
+ *         description: Service and database are healthy
+ *       503:
+ *         description: Service is running but the database is unavailable
+ */
 // Really talks to MongoDB (not just "server is up"), so the DB stays awake too
 const checkDb = async () => {
     if (mongoose.connection.readyState !== 1) throw new Error("not connected");
