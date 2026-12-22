@@ -1,9 +1,10 @@
 
 import express from "express";
-
+import Authmiddleware from "../middlewares/Authmiddleware.js";
 import {
     Vendoreregister,
-    vendorlogin
+    vendorlogin,
+    getallvendors,
 } from "../controllers/Vendorcontroller.js";
 
 const Vendorroute = express.Router();
@@ -108,6 +109,54 @@ Vendorroute.post(
 Vendorroute.post(
     "/vendor/login",
     vendorlogin
+);
+
+
+/**
+ * @swagger
+ * /api/auth/v1/vendor/list:
+ *   get:
+ *     summary: Get All Vendors
+ *     description: Retrieve registered vendors, optionally filtered by status and paginated. Only admin users can access this API.
+ *     tags:
+ *       - Vendor Authentication
+ *     security:
+ *       - BearerAuth: []
+ *     parameters:
+ *       - in: query
+ *         name: status
+ *         required: false
+ *         schema:
+ *           type: string
+ *           enum: [All, Active, Inactive, Suspended]
+ *           default: All
+ *         description: Filter vendors by account status.
+ *       - in: query
+ *         name: page
+ *         required: false
+ *         schema:
+ *           type: integer
+ *           minimum: 1
+ *           default: 1
+ *         description: Page number (10 vendors per page).
+ *     responses:
+ *       200:
+ *         description: Vendors fetched successfully
+ *       401:
+ *         description: Unauthorized - Invalid or missing token
+ *       403:
+ *         description: Access denied - Only admin can access
+ *       400:
+ *         description: Invalid status filter
+ *       404:
+ *         description: No vendors found
+ *       500:
+ *         description: Internal server error
+ */
+Vendorroute.get(
+    "/vendor/list",
+    Authmiddleware,
+    getallvendors
 );
 
 export default Vendorroute;

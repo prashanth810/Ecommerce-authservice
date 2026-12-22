@@ -2,9 +2,28 @@
 import swaggerJsdoc from "swagger-jsdoc";
 import path from "path";
 import { fileURLToPath } from "url";
+import Envs from "../utils/Envs.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const localServerUrl = `http://localhost:${Envs.PORT || 2000}`;
+const publicServerUrl = process.env.SWAGGER_SERVER_URL
+    || process.env.RENDER_EXTERNAL_URL
+    || "https://ecommerce-authservice.onrender.com";
+const isDeployed = Boolean(
+    process.env.SWAGGER_SERVER_URL
+    || process.env.RENDER_EXTERNAL_URL
+    || process.env.NODE_ENV === "production"
+);
+const servers = isDeployed
+    ? [
+        { url: publicServerUrl, description: "Deployed Authservice" },
+        { url: localServerUrl, description: "Local Development Server" },
+    ]
+    : [
+        { url: localServerUrl, description: "Local Development Server" },
+        { url: publicServerUrl, description: "Deployed Authservice" },
+    ];
 
 const options = {
     definition: {
@@ -16,12 +35,7 @@ const options = {
             description: "Swagger documentation for User and Vendor Authentication APIs",
         },
 
-        servers: [
-            {
-                url: "http://localhost:2000",
-                description: "Local Development Server",
-            },
-        ],
+        servers,
 
         // JWT Authentication
         components: {

@@ -19,20 +19,24 @@ import swaggerSpec from "./config/swagger.js";
 
 const app = express();
 
-const PORT = Envs.PORT;
+const PORT = Envs.PORT || 2000;
 
 const corsOptions = {
     origin: (origin, callback) => {
         const allowedOrigins = [
             "https://livefarmering.vercel.app",
             "http://localhost:5173",
+            "http://localhost:5174",
             "http://localhost:3000",
+            "http://localhost:2000",
+            "http://127.0.0.1:2000",
+            ...(process.env.CORS_ORIGINS || "")
+                .split(",")
+                .map((allowedOrigin) => allowedOrigin.trim())
+                .filter(Boolean),
         ];
 
-        callback(
-            null,
-            !origin || allowedOrigins.includes(origin)
-        );
+        callback(null, !origin || allowedOrigins.includes(origin));
     },
 
     credentials: true,
