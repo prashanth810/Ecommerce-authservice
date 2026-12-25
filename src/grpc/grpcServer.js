@@ -50,6 +50,7 @@ const GetUserById = async (call, callback) => {
                 email: user.email || "",
                 phone: user.phone || "",
                 role: user.role || "user",
+                storeName: user.store_name || "",
             },
         });
     } catch (error) {

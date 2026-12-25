@@ -46,7 +46,7 @@ const UserSchema = new mongoose.Schema({
     },
     status: {
         type: String,
-        enum: ["Active", "Inactive", "Suspended"],
+        enum: ["Active", "Inactive", "Suspended", "Pending Review", "Rejected"],
     },
     role: {
         type: String,
