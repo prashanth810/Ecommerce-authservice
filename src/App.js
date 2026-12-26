@@ -26,6 +26,7 @@ const corsOptions = {
         const allowedOrigins = [
             "https://livefarmering.vercel.app",
             "https://livefarmering.vercel.app/admin",
+            "https://livefarmering.vercel.app/vendor",
             "http://localhost:5173",
             "http://localhost:5174",
             "http://localhost:3000",
